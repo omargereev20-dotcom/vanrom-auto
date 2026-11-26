@@ -1,0 +1,4059 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&display=swap');
+/* VANROM AUTO — единый стиль сайта */
+
+:root {
+    --bg: #111111;
+    --bg-deep: #0b0b0b;
+    --surface: #181818;
+    --surface-hover: #202020;
+    --text: #f5f5f5;
+    --muted: #999999;
+    --line: #303030;
+    --accent: #ff6600;
+    --accent-soft: #c96a2b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    color: var(--text);
+    font-size: 48px;
+}
+
+h2 {
+    color: var(--text);
+    font-size: 32px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Шапка */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 20px max(20px, calc((100% - 1100px) / 2));
+    background: rgba(17, 17, 17, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    color: var(--text);
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navigation a {
+    position: relative;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.navigation a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.navigation a:hover {
+    color: var(--accent);
+}
+
+.navigation a:hover::after {
+    width: 100%;
+}
+
+/* Кнопки */
+
+.button {
+    display: inline-block;
+    padding: 16px 28px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.button:hover {
+    background: #e85c00;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 102, 0, 0.18);
+}
+
+.button:active {
+    transform: scale(0.97);
+}
+
+/* Первый экран */
+
+.hero {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 650px;
+    margin: 0 auto;
+    padding: 100px 30px;
+    text-align: left;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    margin: 30px 0;
+    color: var(--text);
+    font-size: clamp(60px, 8vw, 110px);
+    line-height: 0.88;
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero h2 {
+    margin-bottom: 20px;
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.hero p {
+    max-width: 400px;
+    margin-bottom: 30px;
+    color: #aaaaaa;
+    font-size: 16px;
+}
+
+.hero .button {
+    margin: 0;
+}
+
+.hero-image {
+    position: relative;
+    min-width: 0;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 3px;
+    opacity: 1;
+    animation: fadeInUp 1.2s ease both;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.hero-image img:hover {
+    transform: scale(1.025);
+    box-shadow: 0 20px 60px rgba(255, 102, 0, 0.13);
+}
+
+.hero h1,
+.hero h2,
+.hero p,
+.hero .button {
+    animation: fadeInUp 0.9s ease both;
+}
+
+.hero h2 {
+    animation-delay: 0.15s;
+}
+
+.hero p {
+    animation-delay: 0.3s;
+}
+
+.hero .button {
+    animation-delay: 0.45s;
+}
+
+/* Услуги */
+
+.services {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 30px;
+}
+
+.services>h2 {
+    margin-bottom: 50px;
+    font-size: 42px;
+    text-align: left;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    position: relative;
+    min-height: 260px;
+    padding: 35px;
+    border: 1px solid #292929;
+    border-radius: 3px;
+    background: var(--surface);
+    text-align: left;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.35s ease,
+        background 0.35s ease, border-color 0.35s ease;
+}
+
+.service-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.service-card.show:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+    transform: translateY(-7px);
+}
+
+.service-card h3 {
+    margin-bottom: 18px;
+    color: var(--text);
+    font-size: 24px;
+}
+
+.service-card p {
+    margin-bottom: 35px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.service-card::after {
+    content: "↗";
+    position: absolute;
+    right: 30px;
+    bottom: 25px;
+    color: var(--accent);
+    font-size: 28px;
+}
+
+/* Преимущества */
+
+.benefits {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 30px;
+}
+
+.benefits>h2 {
+    max-width: 600px;
+    margin-bottom: 60px;
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+.benefits-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+}
+
+.benefit-card {
+    min-width: 0;
+    padding: 35px 30px 35px 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    text-align: left;
+    transition: background 0.3s ease;
+}
+
+.benefit-card+.benefit-card {
+    padding-left: 30px;
+    border-left: 1px solid var(--line);
+}
+
+.benefit-number {
+    display: block;
+    margin-bottom: 45px;
+    color: var(--accent);
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+.benefit-card h3 {
+    margin-bottom: 15px;
+    color: var(--text);
+    font-size: 22px;
+}
+
+.benefit-card p {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.benefit-card:hover {
+    background: #151515;
+}
+
+.benefit-card:hover .benefit-number {
+    color: #ff914d;
+}
+
+/* Контакты и форма */
+
+.contacts {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 100px 30px;
+    text-align: center;
+}
+
+.contacts h2 {
+    margin-bottom: 15px;
+    font-size: 42px;
+}
+
+.contacts>p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.contact-form {
+    width: 100%;
+    max-width: 420px;
+    margin: 35px auto 0;
+    text-align: left;
+}
+
+.contact-form label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #dddddd;
+    font-size: 14px;
+}
+
+.contact-form input {
+    display: block;
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #333333;
+    border-radius: 2px;
+    outline: none;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 16px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.08);
+}
+
+.contact-form input.error {
+    border-color: var(--accent);
+    box-shadow: 0 0 8px rgba(255, 102, 0, 0.2);
+}
+
+.contact-form button {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px 25px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: #e85c00;
+    transform: translateY(-2px);
+}
+
+.contact-form button:active {
+    transform: scale(0.98);
+}
+
+#form-message {
+    min-height: 24px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+#form-message.success {
+    color: #4caf50;
+}
+
+/* Подвал */
+
+.footer {
+    width: 100%;
+    margin-top: 40px;
+    padding: 45px 20px;
+    border-top: 1px solid #292929;
+    background: var(--bg-deep);
+    text-align: center;
+}
+
+.footer-logo {
+    color: var(--text);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.footer p {
+    margin: 15px 0;
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+.footer span {
+    color: #666666;
+    font-size: 12px;
+}
+
+/* Анимация появления */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Кастомный курсор — работает с существующим script.js */
+
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99999;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px rgba(255, 102, 0, 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    body,
+    a,
+    button,
+    input {
+        cursor: none;
+    }
+}
+
+@media (hover: none) {
+    .custom-cursor {
+        display: none;
+    }
+}
+
+/* Адаптация планшетов и телефонов */
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        min-height: 560px;
+        padding: 75px 25px;
+    }
+
+    .hero h1 {
+        font-size: clamp(55px, 8vw, 80px);
+        letter-spacing: -3px;
+    }
+
+    .services,
+    .benefits {
+        padding: 80px 25px;
+    }
+
+    .service-card {
+        padding: 28px;
+    }
+
+    .benefit-card {
+        padding-right: 20px;
+    }
+
+    .benefit-card+.benefit-card {
+        padding-left: 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .header {
+        padding: 18px 20px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .navigation {
+        gap: 18px;
+    }
+
+    .navigation a {
+        font-size: 14px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        min-height: auto;
+        padding: 65px 20px;
+    }
+
+    .hero h1 {
+        font-size: 70px;
+        letter-spacing: -3px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .services,
+    .benefits {
+        padding: 70px 20px;
+    }
+
+    .services>h2,
+    .benefits>h2,
+    .contacts h2 {
+        font-size: 32px;
+    }
+
+    .services>h2 {
+        margin-bottom: 35px;
+    }
+
+    .services-container,
+    .benefits-container {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        min-height: 200px;
+        padding: 28px;
+    }
+
+    .benefits>h2 {
+        margin-bottom: 40px;
+    }
+
+    .benefit-card,
+    .benefit-card+.benefit-card {
+        padding: 25px 0;
+        border-left: none;
+    }
+
+    .benefit-number {
+        margin-bottom: 25px;
+    }
+
+    .contacts {
+        padding: 70px 20px;
+    }
+
+    .contacts>p {
+        font-size: 15px;
+    }
+
+    .footer {
+        padding: 35px 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .navigation {
+        gap: 25px;
+    }
+
+    .hero h1 {
+        font-size: 60px;
+    }
+
+    .hero-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .button {
+        padding: 15px 20px;
+        font-size: 14px;
+    }
+}
+
+/* Учитываем настройки пользователя, если он отключил анимации */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* Премиальный блок контактов */
+
+.contacts {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    align-items: center;
+    gap: 80px;
+
+    max-width: 1200px;
+    padding: 100px 30px;
+    text-align: left;
+}
+
+.contacts-info h2 {
+    margin: 30px 0;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.contacts-info>p {
+    max-width: 440px;
+    color: #999999;
+    font-size: 16px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+    color: #bbbbbb;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.contact-line {
+    width: 35px;
+    height: 1px;
+    flex-shrink: 0;
+    background: #ff6600;
+}
+
+/* Панель формы */
+
+.contact-panel {
+    padding: 40px;
+    border: 1px solid #292929;
+    background: #181818;
+}
+
+.contact-panel h3 {
+    margin-bottom: 10px;
+    font-size: 25px;
+}
+
+.contact-panel-description {
+    margin-bottom: 25px;
+    color: #888888;
+    font-size: 14px;
+}
+
+.contact-form {
+    margin: 0;
+    max-width: none;
+}
+
+.contact-form label {
+    margin-top: 20px;
+    color: #aaaaaa;
+    font-size: 13px;
+}
+
+.contact-form input {
+    border-radius: 2px;
+    background: #111111;
+}
+
+.contact-form button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    border-radius: 2px;
+}
+
+.contact-form button span {
+    font-size: 22px;
+}
+
+/* Адаптация */
+
+@media (max-width: 700px) {
+    .contacts {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 70px 20px;
+    }
+
+    .contacts-info h2 {
+        font-size: 36px;
+    }
+
+    .contact-panel {
+        padding: 28px 22px;
+    }
+}
+
+
+/* Финальная полировка VANROM AUTO */
+
+/* Единый стиль заголовков секций */
+
+.services>h2,
+.benefits>h2 {
+    position: relative;
+    padding-bottom: 22px;
+}
+
+.services>h2::after,
+.benefits>h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 45px;
+    height: 2px;
+    background: #ff6600;
+}
+
+/* Более выразительная шапка */
+
+.header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.logo {
+    color: #f5f5f5;
+    transition: color 0.3s ease;
+}
+
+.logo:hover {
+    color: #ff6600;
+}
+
+/* Тонкие разделители секций */
+
+.services {
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.benefits {
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.contacts {
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Более дорогой вид карточек услуг */
+
+.service-card {
+    background: linear-gradient(145deg,
+            #1a1a1a,
+            #141414);
+}
+
+.service-card.show:hover {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Сдержанный акцент на форме */
+
+.contact-panel {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.contact-panel h3 {
+    letter-spacing: -0.5px;
+}
+
+/* Выделение текста в фирменных цветах */
+
+::selection {
+    background: #ff6600;
+    color: #ffffff;
+}
+
+/* Аккуратная полоса прокрутки */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b0b0b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #393939;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff6600;
+}
+
+
+/* Адаптация VANROM AUTO под мобильные устройства */
+
+@media (max-width: 700px) {
+
+    /* Шапка */
+    .header {
+        padding: 18px 20px;
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .navigation {
+        gap: 15px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+    }
+
+    /* Первый экран */
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 60px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(48px, 14vw, 76px);
+    }
+
+    .hero-content h2 {
+        font-size: 30px;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    /* Услуги */
+    .services,
+    .benefits {
+        padding: 70px 20px;
+    }
+
+    .services-container,
+    .benefits-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    /* Контакты */
+    .contacts {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 70px 20px;
+    }
+
+    .contact-panel {
+        padding: 25px 20px;
+    }
+
+    /* Подвал */
+    .footer {
+        padding: 35px 20px;
+        text-align: center;
+    }
+
+    /* Курсор на телефоне не нужен */
+    .custom-cursor {
+        display: none;
+    }
+}
+
+/* Логотип VANROM AUTO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-mark {
+    width: 38px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.logo-text strong {
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.logo-text span {
+    color: #ff6600;
+    font-weight: 700;
+}
+
+.logo:hover .logo-mark {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+
+.logo {
+    gap: 14px;
+}
+
+.logo-mark {
+    width: 42px;
+    height: 36px;
+    filter: drop-shadow(0 0 5px rgba(255, 102, 0, 0.12));
+}
+
+.logo-text {
+    gap: 6px;
+    font-size: 21px;
+    letter-spacing: 1.6px;
+    font-weight: 700;
+}
+
+.logo-text strong {
+    font-weight: 800;
+}
+
+.logo-text span {
+    font-size: 19px;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg,
+            #ffb36b,
+            #ff6600 65%,
+            #c84a00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.logo:hover .logo-mark {
+    filter: drop-shadow(0 0 8px rgba(255, 102, 0, 0.3));
+}
+
+/* VANROM AUTO — refinement pass */
+:root {
+    --bg: #101112;
+    --bg-deep: #090a0b;
+    --surface: #17191a;
+    --surface-hover: #202223;
+    --text: #f3f1ee;
+    --muted: #9b9b98;
+    --line: rgba(224, 220, 213, .13);
+    --accent: #c77a45;
+    --accent-soft: #e3a16d;
+}
+
+html {
+    background: #0d0e0f;
+}
+
+body {
+    font-family: 'Manrope', 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(ellipse at 78% 8%, rgba(164, 94, 48, .10), transparent 34%),
+        radial-gradient(ellipse at 4% 48%, rgba(255, 255, 255, .025), transparent 28%),
+        repeating-linear-gradient(118deg, rgba(255, 255, 255, .012) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, #121415 0%, #0c0d0e 55%, #111213 100%);
+    background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+.logo-text strong,
+.footer-logo {
+    font-family: 'Oswald', 'Manrope', sans-serif;
+    font-weight: 500;
+}
+
+.header {
+    background: rgba(12, 13, 14, .84);
+    backdrop-filter: blur(18px);
+    border-bottom-color: rgba(210, 150, 102, .15);
+}
+
+.navigation a {
+    color: #c8c7c4;
+    letter-spacing: .04em;
+}
+
+.navigation a:hover {
+    color: var(--accent-soft);
+}
+
+.button {
+    background: linear-gradient(135deg, #c77a45, #9e592f);
+    border-color: #c77a45;
+    box-shadow: 0 8px 26px rgba(151, 82, 39, .16);
+}
+
+.button:hover {
+    background: linear-gradient(135deg, #d18b57, #ad6538);
+    box-shadow: 0 12px 34px rgba(151, 82, 39, .24);
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    max-width: 1320px;
+    min-height: 700px;
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 34%;
+    z-index: -2;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 60% 48%, rgba(193, 112, 62, .19), transparent 46%), linear-gradient(110deg, transparent 30%, rgba(5, 6, 7, .05) 55%, rgba(5, 6, 7, .42));
+}
+
+.hero::after {
+    content: "V / A";
+    position: absolute;
+    right: 4%;
+    bottom: 4%;
+    z-index: -1;
+    font: 500 clamp(80px, 14vw, 190px)/.8 'Oswald', sans-serif;
+    letter-spacing: -.05em;
+    color: rgba(255, 255, 255, .018);
+    pointer-events: none;
+}
+
+.hero-image {
+    padding: 18px;
+    border: 1px solid rgba(199, 122, 69, .22);
+    background: linear-gradient(135deg, rgba(199, 122, 69, .09), transparent 45%);
+    box-shadow: 0 24px 90px rgba(0, 0, 0, .34);
+}
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(12, 13, 14, .28), transparent 35%, rgba(12, 13, 14, .08)), linear-gradient(0deg, rgba(12, 13, 14, .36), transparent 38%);
+}
+
+.hero-image::after {
+    content: "";
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    right: -1px;
+    top: -1px;
+    border-top: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
+    opacity: .75;
+}
+
+.hero-image img {
+    position: relative;
+    z-index: 1;
+    filter: brightness(.79) contrast(1.08) saturate(.76);
+}
+
+.hero-label {
+    color: #d69a6b;
+    letter-spacing: .28em;
+    font-size: 11px;
+}
+
+.hero h1 {
+    text-shadow: 0 12px 50px rgba(0, 0, 0, .45);
+}
+
+.hero h1 span {
+    color: #c77a45;
+}
+
+.services,
+.benefits,
+.contacts {
+    position: relative;
+}
+
+.services::before,
+.benefits::before,
+.contacts::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 30px;
+    right: 30px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(199, 122, 69, .24), transparent);
+}
+
+.services>h2,
+.benefits>h2 {
+    font-family: 'Oswald', 'Manrope', sans-serif;
+    font-size: clamp(40px, 5vw, 62px);
+    font-weight: 400;
+    letter-spacing: -.02em;
+}
+
+.services-container {
+    gap: 16px;
+}
+
+.service-card {
+    min-height: 290px;
+    padding: 38px 34px;
+    border-color: rgba(225, 219, 211, .12);
+    border-radius: 0;
+    background: linear-gradient(145deg, rgba(28, 30, 31, .96), rgba(17, 18, 19, .96));
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 44px;
+    height: 1px;
+    background: var(--accent);
+    transition: width .35s ease;
+}
+
+.service-card::after {
+    right: 30px;
+    bottom: 24px;
+    font-size: 24px;
+    color: #c77a45;
+}
+
+.service-card .service-number {
+    display: block;
+    margin-bottom: 52px;
+    font: 500 13px 'Oswald', sans-serif;
+    letter-spacing: .2em;
+    color: #c77a45;
+}
+
+.service-card h3 {
+    font-size: 28px;
+    letter-spacing: .01em;
+}
+
+.service-card p {
+    max-width: 250px;
+    color: #9c9b98;
+}
+
+.service-card.show:hover {
+    border-color: rgba(199, 122, 69, .45);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .28);
+}
+
+.service-card.show:hover::before {
+    width: 100%;
+}
+
+.services>.button {
+    margin-top: 42px;
+}
+
+.benefits {
+    padding-top: 120px;
+    padding-bottom: 120px;
+}
+
+.benefits-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 58px;
+}
+
+.benefits-heading h2 {
+    max-width: 720px;
+    margin: 22px 0 0;
+    font-size: clamp(42px, 5.2vw, 68px);
+    line-height: 1.08;
+}
+
+.about-mark {
+    position: relative;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(199, 122, 69, .2);
+    background: radial-gradient(circle, rgba(199, 122, 69, .12), transparent 65%);
+}
+
+.about-mark::before,
+.about-mark::after {
+    content: "";
+    position: absolute;
+    background: rgba(199, 122, 69, .36);
+}
+
+.about-mark::before {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+}
+
+.about-mark::after {
+    height: 1px;
+    width: 100%;
+    left: 0;
+    top: 50%;
+}
+
+.about-mark span {
+    position: relative;
+    z-index: 1;
+    padding: 8px 12px;
+    background: #111213;
+    color: #d69a6b;
+    font: 500 28px 'Oswald', sans-serif;
+    letter-spacing: .1em;
+}
+
+.benefits-container {
+    border-top-color: rgba(225, 219, 211, .16);
+}
+
+.benefit-card {
+    min-height: 230px;
+    padding-top: 30px;
+    border-bottom-color: rgba(225, 219, 211, .16);
+}
+
+.benefit-card+.benefit-card {
+    border-left-color: rgba(225, 219, 211, .12);
+}
+
+.benefit-number {
+    font-family: 'Oswald', sans-serif;
+    color: #c77a45;
+}
+
+.benefit-card h3 {
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.benefit-card:hover {
+    background: linear-gradient(135deg, rgba(199, 122, 69, .045), transparent);
+}
+
+.contacts {
+    background: radial-gradient(ellipse at 75% 45%, rgba(199, 122, 69, .075), transparent 44%);
+}
+
+.contacts::after {
+    content: "VANROM / SERVICE";
+    position: absolute;
+    right: 30px;
+    top: 34px;
+    color: rgba(199, 122, 69, .24);
+    font: 500 10px 'Manrope', sans-serif;
+    letter-spacing: .24em;
+}
+
+.contact-panel {
+    position: relative;
+    border-color: rgba(199, 122, 69, .2);
+    background: linear-gradient(145deg, rgba(28, 30, 31, .97), rgba(16, 17, 18, .98));
+    box-shadow: 0 26px 80px rgba(0, 0, 0, .36);
+}
+
+.contact-panel::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 54px;
+    height: 1px;
+    background: #c77a45;
+}
+
+.contact-panel h3 {
+    font: 500 30px 'Oswald', sans-serif;
+}
+
+.contact-form input {
+    border-color: rgba(225, 219, 211, .13);
+    background: #111213;
+}
+
+.contact-form input:focus {
+    border-color: #c77a45;
+    box-shadow: 0 0 0 3px rgba(199, 122, 69, .09);
+}
+
+.contact-form button {
+    background: linear-gradient(135deg, #c77a45, #9e592f);
+    border-color: #c77a45;
+}
+
+.contact-line {
+    background: #c77a45;
+}
+
+.footer {
+    border-top-color: rgba(199, 122, 69, .15);
+    background: linear-gradient(180deg, #0b0c0d, #080909);
+}
+
+.footer-logo {
+    letter-spacing: .12em;
+}
+
+.custom-cursor {
+    border-color: #c77a45;
+    box-shadow: 0 0 16px rgba(199, 122, 69, .25);
+}
+
+@media(max-width:900px) {
+    .hero {
+        min-height: 0;
+        padding-top: 70px;
+        padding-bottom: 70px
+    }
+
+    .benefits-heading {
+        grid-template-columns: 1fr 180px
+    }
+
+    .about-mark {
+        min-height: 120px
+    }
+}
+
+@media(max-width:700px) {
+    .hero::before {
+        inset: 0
+    }
+
+    .hero-image {
+        padding: 10px
+    }
+
+    .hero-image::after {
+        width: 45px;
+        height: 45px
+    }
+
+    .service-card {
+        min-height: 230px
+    }
+
+    .service-card .service-number {
+        margin-bottom: 30px
+    }
+
+    .benefits-heading {
+        grid-template-columns: 1fr;
+        gap: 25px
+    }
+
+    .about-mark {
+        min-height: 90px;
+        max-width: 160px
+    }
+
+    .benefit-card {
+        min-height: 0
+    }
+
+    .contacts::after {
+        display: none
+    }
+}
+
+/* VANROM AUTO — stronger visual redesign */
+body {
+    background: #080909 !important;
+    color: #f1eee9 !important;
+    font-family: 'Manrope', Arial, sans-serif !important;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(115deg, rgba(255, 255, 255, .018) 1px, transparent 1px), linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%)
+}
+
+.header {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 26px clamp(22px, 6vw, 100px) !important;
+    background: linear-gradient(180deg, rgba(5, 6, 6, .9), transparent) !important;
+    border: 0 !important;
+    z-index: 20
+}
+
+.logo-mark {
+    width: 52px !important;
+    height: 44px !important
+}
+
+.logo-text strong {
+    font-size: 22px !important;
+    letter-spacing: .16em !important
+}
+
+.logo-text span {
+    font-size: 10px !important;
+    letter-spacing: .42em !important;
+    color: #d18a55 !important
+}
+
+.navigation {
+    gap: clamp(16px, 3vw, 44px) !important
+}
+
+.navigation a {
+    font-size: 11px !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+    color: #c8c5c0 !important
+}
+
+.navigation a:hover {
+    color: #e79a61 !important
+}
+
+.hero {
+    position: relative !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 150px clamp(22px, 8vw, 140px) 95px !important;
+    overflow: hidden !important;
+    background: #0b0c0c !important
+}
+
+.hero::before {
+    content: "";
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    background: linear-gradient(90deg, #080909 0%, rgba(8, 9, 9, .94) 22%, rgba(8, 9, 9, .55) 55%, rgba(8, 9, 9, .12) 100%), linear-gradient(0deg, #080909 0%, transparent 32%, rgba(0, 0, 0, .35) 100%) !important
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    right: 8%;
+    top: 20%;
+    width: 32vw;
+    height: 32vw;
+    border: 1px solid rgba(210, 128, 69, .14);
+    transform: rotate(35deg);
+    box-shadow: 0 0 90px rgba(184, 87, 33, .09);
+    pointer-events: none
+}
+
+.hero-content {
+    position: relative !important;
+    z-index: 5 !important;
+    width: min(650px, 62%) !important;
+    margin: 0 !important
+}
+
+.hero-label {
+    display: flex !important;
+    align-items: center;
+    gap: 14px !important;
+    color: #d28a56 !important;
+    font-size: 10px !important;
+    letter-spacing: .3em !important;
+    margin-bottom: 30px !important
+}
+
+.hero-label::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: #d28a56;
+    display: block
+}
+
+.hero h1 {
+    font-family: 'Oswald', sans-serif !important;
+    font-size: clamp(78px, 13vw, 190px) !important;
+    line-height: .78 !important;
+    letter-spacing: -.045em !important;
+    font-weight: 500 !important;
+    margin: 0 0 32px !important;
+    color: #f4f0ea !important;
+    text-shadow: 0 10px 50px rgba(0, 0, 0, .35)
+}
+
+.hero h1 span {
+    color: transparent !important;
+    -webkit-text-stroke: 1px rgba(224, 143, 85, .85) !important
+}
+
+.hero h2 {
+    font-size: clamp(24px, 3vw, 42px) !important;
+    line-height: 1.15 !important;
+    font-weight: 400 !important;
+    letter-spacing: -.04em !important;
+    margin: 0 0 18px !important;
+    max-width: 560px
+}
+
+.hero p {
+    max-width: 390px !important;
+    color: #a9a7a2 !important;
+    font-size: 14px !important;
+    line-height: 1.9 !important;
+    margin: 0 0 32px !important
+}
+
+.hero .button {
+    min-height: 52px !important;
+    padding: 16px 24px !important;
+    border: 1px solid rgba(210, 128, 69, .55) !important;
+    background: #c87943 !important;
+    color: #111 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .08em !important;
+    text-transform: uppercase !important;
+    margin-right: 10px !important;
+    transition: all .25s !important
+}
+
+.hero .button:last-of-type {
+    background: rgba(12, 13, 13, .35) !important;
+    color: #eee !important;
+    border-color: rgba(255, 255, 255, .25) !important
+}
+
+.hero .button:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 14px 35px rgba(190, 96, 43, .22) !important
+}
+
+.hero-image {
+    position: absolute !important;
+    z-index: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    width: 70% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    opacity: .86 !important;
+    display: block !important
+}
+
+.hero-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    filter: contrast(1.08) saturate(.7) !important;
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .3) 20%, black 55%) !important;
+    transform: none !important
+}
+
+.hero-image::after {
+    content: "V / A" !important;
+    position: absolute !important;
+    right: clamp(20px, 7vw, 110px) !important;
+    bottom: clamp(30px, 7vh, 90px) !important;
+    width: auto !important;
+    height: auto !important;
+    border: 0 !important;
+    background: none !important;
+    color: rgba(230, 148, 91, .55) !important;
+    font: 500 12px 'Oswald', sans-serif !important;
+    letter-spacing: .4em !important
+}
+
+.services,
+.benefits,
+.contacts {
+    position: relative !important;
+    padding: clamp(75px, 10vw, 145px) clamp(22px, 8vw, 140px) !important;
+    background: #0b0c0c !important;
+}
+
+.services>h2,
+.benefits>h2,
+.contacts h2 {
+    font-family: 'Oswald', sans-serif !important;
+    font-size: clamp(42px, 7vw, 92px) !important;
+    line-height: .95 !important;
+    letter-spacing: -.035em !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    margin: 0 0 55px !important;
+    color: #f0ede7 !important
+}
+
+.services>h2::after,
+.contacts h2::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 3px;
+    background: #c87943;
+    margin-top: 24px
+}
+
+.services-container {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important
+}
+
+.service-card {
+    position: relative !important;
+    min-height: 330px !important;
+    padding: 32px !important;
+    background: linear-gradient(145deg, #151616, #0c0d0d) !important;
+    border: 1px solid #292a29 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    transition: transform .3s, border-color .3s !important
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #c87943, transparent 70%);
+    opacity: .8
+}
+
+.service-card::after {
+    content: "↗" !important;
+    position: absolute !important;
+    right: 30px !important;
+    bottom: 25px !important;
+    font-size: 25px !important;
+    color: #c87943 !important;
+    background: none !important;
+    opacity: 1 !important
+}
+
+.service-card:hover {
+    transform: translateY(-8px) !important;
+    border-color: rgba(200, 121, 67, .55) !important
+}
+
+.service-card h3 {
+    font-family: 'Oswald', sans-serif !important;
+    font-size: clamp(24px, 2.4vw, 34px) !important;
+    text-transform: uppercase !important;
+    letter-spacing: .01em !important;
+    font-weight: 500 !important;
+    margin: 0 0 18px !important;
+    color: #eee !important
+}
+
+.service-card p {
+    color: #a6a5a0 !important;
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+    max-width: 300px
+}
+
+.service-card .service-number {
+    font-size: 11px !important;
+    letter-spacing: .2em !important;
+    color: #d18a55 !important;
+    margin-bottom: 65px !important
+}
+
+.benefits {
+    background: #101111 !important;
+    border-top: 1px solid #222 !important;
+    border-bottom: 1px solid #222 !important
+}
+
+.benefits-heading {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 240px !important;
+    gap: 40px !important;
+    align-items: center !important;
+    margin-bottom: 55px !important
+}
+
+.benefits-heading .eyebrow {
+    color: #d18a55 !important;
+    letter-spacing: .25em !important;
+    font-size: 10px !important
+}
+
+.benefits-heading h2 {
+    font-family: 'Oswald', sans-serif !important;
+    font-size: clamp(42px, 7vw, 90px) !important;
+    line-height: .95 !important;
+    text-transform: uppercase !important;
+    font-weight: 500 !important;
+    margin: 15px 0 0 !important
+}
+
+.about-mark {
+    min-height: 190px !important;
+    border: 1px solid rgba(200, 121, 67, .35) !important;
+    background: radial-gradient(circle, rgba(200, 121, 67, .15), transparent 65%) !important
+}
+
+.about-mark span {
+    font-size: 42px !important;
+    background: #101111 !important;
+    color: #d18a55 !important
+}
+
+.benefits-container {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important
+}
+
+.benefit-card {
+    min-height: 250px !important;
+    padding: 28px !important;
+    background: #0b0c0c !important;
+    border: 1px solid #292a29 !important;
+    border-radius: 0 !important
+}
+
+.benefit-number {
+    font-family: 'Oswald', sans-serif !important;
+    color: #d18a55 !important;
+    font-size: 22px !important;
+    margin-bottom: 45px !important
+}
+
+.benefit-card h3 {
+    font-family: 'Oswald', sans-serif !important;
+    font-size: 24px !important;
+    text-transform: uppercase !important;
+    font-weight: 500 !important;
+    color: #eee !important
+}
+
+.benefit-card p {
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+    color: #a6a5a0 !important
+}
+
+.contacts {
+    background: radial-gradient(ellipse at 80% 20%, rgba(177, 83, 33, .13), transparent 35%), #090a0a !important
+}
+
+.contacts>p {
+    max-width: 560px !important;
+    color: #aaa !important;
+    line-height: 1.9 !important
+}
+
+.contact-form {
+    max-width: 700px !important;
+    padding: clamp(22px, 4vw, 50px) !important;
+    background: #111313 !important;
+    border: 1px solid #2a2b29 !important;
+    border-top: 2px solid #c87943 !important;
+    border-radius: 0 !important
+}
+
+.contact-form label {
+    color: #c9c5bf !important;
+    font-size: 11px !important;
+    letter-spacing: .1em !important;
+    text-transform: uppercase !important
+}
+
+.contact-form input {
+    background: #090a0a !important;
+    border: 1px solid #30312f !important;
+    border-radius: 0 !important;
+    color: #f3f0eb !important;
+    padding: 16px !important
+}
+
+.contact-form input:focus {
+    border-color: #c87943 !important;
+    box-shadow: 0 0 0 3px rgba(200, 121, 67, .1) !important
+}
+
+.contact-form button {
+    background: #c87943 !important;
+    color: #101111 !important;
+    border-radius: 0 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .1em !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    padding: 17px 25px !important
+}
+
+.footer {
+    background: #050606 !important;
+    border-top: 1px solid #242524 !important;
+    padding: 45px clamp(22px, 8vw, 140px) !important
+}
+
+.footer-logo {
+    font-family: 'Oswald', sans-serif !important;
+    font-size: 28px !important;
+    letter-spacing: .15em !important;
+    color: #eee !important
+}
+
+.footer p,
+.footer span {
+    color: #777 !important;
+    font-size: 11px !important;
+    letter-spacing: .04em !important
+}
+
+@media(max-width:850px) {
+    .hero {
+        min-height: 820px !important;
+        padding-top: 145px !important
+    }
+
+    .hero-content {
+        width: 100% !important
+    }
+
+    .hero-image {
+        width: 100% !important;
+        opacity: .4 !important
+    }
+
+    .hero-image img {
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, .6), transparent 95%) !important
+    }
+
+    .hero::before {
+        background: linear-gradient(90deg, rgba(8, 9, 9, .8), rgba(8, 9, 9, .25)), linear-gradient(0deg, #080909 0%, transparent 55%) !important
+    }
+
+    .services-container,
+    .benefits-container {
+        grid-template-columns: 1fr !important
+    }
+
+    .service-card {
+        min-height: 260px !important
+    }
+
+    .service-card .service-number {
+        margin-bottom: 42px !important
+    }
+
+    .benefits-heading {
+        grid-template-columns: 1fr !important
+    }
+
+    .about-mark {
+        max-width: 180px !important
+    }
+
+    .navigation {
+        gap: 14px !important
+    }
+
+    .navigation a {
+        font-size: 9px !important
+    }
+}
+
+
+@media (max-width: 520px) {
+
+    .header {
+        padding: 18px 18px !important;
+        align-items: flex-start !important;
+    }
+
+    .logo-mark {
+        width: 38px !important;
+    }
+
+    .logo-text strong {
+        font-size: 17px !important;
+    }
+
+    .navigation {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        flex-wrap: unset !important;
+        justify-content: unset !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        gap: 10px !important;
+    }
+
+    .navigation a {
+        font-size: 9px !important;
+        text-align: center !important;
+    }
+
+    /* Главная */
+    .hero {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 35px 22px 45px !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 13vw, 62px) !important;
+        line-height: 1 !important;
+    }
+
+    .hero h2 {
+        font-size: 25px !important;
+    }
+
+    .hero .button {
+        display: flex !important;
+        width: 100% !important;
+        margin: 12px 0 0 !important;
+    }
+
+    /* Внутренние страницы */
+    .services,
+    .benefits,
+    .contacts {
+        padding: 40px 22px !important;
+    }
+
+    .services>h2,
+    .benefits>h2,
+    .contacts h2 {
+        margin-top: 0 !important;
+        margin-bottom: 25px !important;
+        font-size: clamp(28px, 8vw, 38px) !important;
+        line-height: 1.2 !important;
+    }
+
+    .service-card {
+        padding: 24px !important;
+    }
+
+    .contact-form {
+        padding: 22px !important;
+    }
+}
+
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+}
+
+.service-card {
+    position: relative;
+    min-height: 340px;
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(145deg,
+            #151515 0%,
+            #0b0b0b 100%);
+}
+
+.service-number {
+    position: static;
+    display: block;
+    margin-bottom: 42px;
+    color: #d97936;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.service-card h2 {
+    margin: 0 0 18px;
+    font-size: 26px;
+    line-height: 1.25;
+}
+
+.service-card p {
+    margin: 0;
+    color: #a5a5a5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.service-arrow {
+    margin-top: auto;
+    align-self: flex-end;
+    padding-top: 30px;
+    color: #d97936;
+    font-size: 22px;
+}
+
+@media (max-width: 900px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        min-height: 260px;
+    }
+}
+
+.benefits-heading h1 {
+    font-size: clamp(42px, 5vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -1.5px;
+    max-width: 750px;
+}
+
+.benefits-grid {
+    margin-top: 44px;
+    gap: 14px;
+}
+
+.benefits-grid>* {
+    padding: 30px 26px;
+}
+
+input,
+textarea,
+select {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.contact-form input {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    font-size: 14px;
+}
+
+.contact-form {
+    width: 100%;
+}
+
+.contact-form label {
+    display: block;
+    width: 100%;
+}
+
+.contact-form input {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.contact-card {
+    padding: 34px;
+}
+
+.contact-form {
+    padding: 24px;
+}
+
+/* FIX: форма контактов VANROM AUTO */
+
+.contacts {
+    grid-template-columns: minmax(0, 1.1fr) minmax(380px, 0.9fr);
+    gap: 60px;
+}
+
+.contact-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 34px;
+}
+
+.contact-form {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+.contact-form label {
+    display: block;
+    width: 100%;
+}
+
+.contact-form input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    font-size: 14px;
+}
+
+.contact-form button {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    justify-content: center;
+    gap: 12px;
+}
+
+@media (max-width: 900px) {
+    .contacts {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .contact-panel {
+        max-width: 520px;
+    }
+}
+
+@media (max-width: 500px) {
+    .contact-panel {
+        padding: 24px 18px;
+    }
+}
+
+/* Главная — вернуть естественный цвет и показать машину целиком */
+
+.hero-image {
+    width: 72% !important;
+    right: -5% !important;
+    overflow: visible !important;
+}
+
+.hero-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+
+    mix-blend-mode: normal !important;
+    filter: brightness(1.12) contrast(1.06) saturate(1) !important;
+
+    transform: none !important;
+    opacity: 1 !important;
+}
+
+/* Убираем добавленное медное свечение */
+.hero-image::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* VANROM AUTO — выбор услуги в форме */
+
+.contact-form select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    box-sizing: border-box;
+    margin-top: 10px;
+    padding: 0 14px;
+
+    background: #090a0a;
+    border: 1px solid #30312f;
+    border-radius: 0;
+
+    color: #f3f0eb;
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.contact-form select:focus {
+    border-color: #c87943;
+    box-shadow: 0 0 0 3px rgba(200, 121, 67, 0.1);
+}
+
+.contact-form select option {
+    background: #111313;
+    color: #f3f0eb;
+}
+
+/* Подсказка под кнопкой */
+
+.contact-form .form-note {
+    margin-top: 16px;
+    color: #777777;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* Карточки услуг — кликабельные */
+
+.services-grid .service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.services-grid .service-card:hover {
+    border-color: #c87943;
+    background: #151311;
+    transform: translateY(-4px);
+}
+
+.services-grid .service-card:focus-visible {
+    outline: 2px solid #c87943;
+    outline-offset: 4px;
+}
+
+/* Стрелка при наведении */
+
+.services-grid .service-card .service-arrow {
+    transition: transform 0.3s ease;
+}
+
+.services-grid .service-card:hover .service-arrow {
+    transform: translate(3px, -3px);
+}
+
+.services-grid .service-card {
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
+}
+
+/* Единый эффект появления на всех страницах */
+
+.services,
+.benefits,
+.contacts,
+.footer {
+    animation: fadeInUp 0.9s ease both;
+}
+
+/* Премиальные иконки услуг */
+.service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+    margin: 24px 0 18px;
+
+    color: #c58b58;
+    border: 1px solid rgba(197, 139, 88, 0.25);
+    border-radius: 14px;
+
+    background: linear-gradient(145deg,
+            rgba(197, 139, 88, 0.10),
+            rgba(197, 139, 88, 0.02));
+
+    transition: 0.35s ease;
+}
+
+.service-icon svg {
+    width: 38px;
+    height: 38px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: 0.35s ease;
+}
+
+.service-card:hover .service-icon {
+    color: #ffad68;
+    border-color: rgba(197, 139, 88, 0.65);
+    background: rgba(197, 139, 88, 0.13);
+    box-shadow: 0 0 25px rgba(197, 139, 88, 0.10);
+}
+
+.service-card:hover .service-icon svg {
+    transform: scale(1.12);
+}
+
+/* Премиальная автомобильная навигация */
+.navigation a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 20px;
+    border-radius: 50px;
+
+    color: #d0d0d0;
+    text-decoration: none;
+
+    border: 1px solid rgba(197, 139, 88, 0.18);
+
+    background: linear-gradient(145deg,
+            #1b1b1d,
+            #101011);
+
+    transition: all 0.3s ease;
+}
+
+.navigation a:hover {
+    color: #ffad68;
+
+    border-color: #c58b58;
+
+    background: linear-gradient(145deg,
+            #29221d,
+            #151311);
+
+    box-shadow: 0 0 18px rgba(197, 139, 88, 0.12);
+
+    transform: translateY(-2px);
+}
+
+.navigation a.active {
+    color: #ffad68;
+    border-color: rgba(197, 139, 88, 0.65);
+
+    background: linear-gradient(145deg,
+            rgba(197, 139, 88, 0.16),
+            rgba(197, 139, 88, 0.04));
+}
+
+.navigation a:active {
+    transform: scale(0.96);
+}
+
+/* Премиальные кнопки VANROM AUTO */
+.button,
+button[type="submit"] {
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Медная кнопка */
+.button {
+    border: 1px solid #d18a50;
+    background: linear-gradient(135deg,
+            #d18a50 0%,
+            #b96c35 55%,
+            #9e5529 100%);
+
+    box-shadow:
+        0 4px 15px rgba(197, 139, 88, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Наведение */
+.button:hover,
+button[type="submit"]:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 25px rgba(197, 139, 88, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Нажатие */
+.button:active,
+button[type="submit"]:active {
+    transform: scale(0.97);
+}
+
+.button-outline {
+    border: 1px solid rgba(197, 139, 88, 0.55);
+    border-radius: 10px;
+
+    background: linear-gradient(145deg,
+            #1b1b1d,
+            #0c0c0d);
+
+    color: #e5e5e5;
+
+    transition: all 0.3s ease;
+}
+
+.button-outline:hover {
+    color: #ffad68;
+    border-color: #c58b58;
+    background: #211a15;
+    transform: translateY(-3px);
+}
+
+/* Премиальная кнопка отправки заявки */
+.contact-form button[type="submit"] {
+    border-radius: 12px;
+    border: 1px solid #d18a50;
+
+    background: linear-gradient(135deg,
+            #d18a50,
+            #b96c35,
+            #9e5529);
+
+    box-shadow:
+        0 5px 18px rgba(197, 139, 88, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+    transition: all 0.3s ease;
+}
+
+.contact-form button[type="submit"]:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 28px rgba(197, 139, 88, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.contact-form button[type="submit"]:active {
+    transform: scale(0.97);
+}
+
+.contact-form input[type="submit"] {
+    border-radius: 12px;
+}
+
+/* VANROM AUTO — кнопка отправки заявки */
+.contact-panel .contact-form button[type="submit"] {
+    border-radius: 14px !important;
+    border: 1px solid #d18a50 !important;
+
+    background: linear-gradient(135deg,
+            #d18a50,
+            #b96c35,
+            #9e5529);
+
+    transition: all 0.3s ease;
+}
+
+.contact-panel .contact-form button[type="submit"]:hover {
+    border-radius: 14px !important;
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(197, 139, 88, 0.25);
+}
+
+.contact-panel .contact-form button[type="submit"]:active {
+    transform: scale(0.97);
+}
+
+/* =====================================
+   VANROM AUTO — PREMIUM CONTACT PANEL
+===================================== */
+
+/* Основная панель */
+.contact-panel {
+    position: relative;
+    box-sizing: border-box;
+
+    padding: 38px;
+    border: 1px solid rgba(197, 139, 88, 0.24);
+    border-radius: 18px;
+
+    background:
+        radial-gradient(circle at 100% 0%,
+            rgba(197, 139, 88, 0.08),
+            transparent 45%),
+        linear-gradient(145deg, #1a1a1b, #101011);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Верхний декоративный штрих */
+.contact-panel::before {
+    content: "";
+    position: absolute;
+
+    top: -1px;
+    left: 38px;
+
+    width: 100px;
+    height: 2px;
+
+    background: linear-gradient(90deg,
+            #e5a16a,
+            #a85d2d,
+            transparent);
+}
+
+/* Заголовок */
+.contact-panel h3 {
+    margin: 0 0 12px;
+
+    color: #f3f0ec;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.7px;
+}
+
+/* Подзаголовок */
+.contact-panel-description {
+    margin: 0 0 30px;
+
+    color: #929292;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Форма — убираем внутреннюю рамку */
+.contact-panel .contact-form {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Подписи */
+.contact-form label {
+    display: block;
+    margin: 0 0 10px;
+
+    color: #bda087;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+/* Поля */
+.contact-form input,
+.contact-form select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+
+    min-height: 54px;
+    margin: 0 0 24px;
+    padding: 0 17px;
+
+    border: 1px solid #303030;
+    border-radius: 8px;
+
+    background: #0b0b0c;
+    color: #eeeeee;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Placeholder */
+.contact-form input::placeholder {
+    color: #777777;
+}
+
+/* Фокус */
+.contact-form input:focus,
+.contact-form select:focus {
+    outline: none;
+
+    border-color: #bd7b48;
+    background: #10100f;
+
+    box-shadow: 0 0 0 3px rgba(197, 139, 88, 0.07);
+}
+
+/* Кнопка */
+.contact-form button[type="submit"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 62px;
+
+    margin-top: 4px;
+    padding: 0 22px;
+
+    border: 1px solid #d18a50;
+    border-radius: 9px;
+
+    background: linear-gradient(135deg,
+            #d18a50,
+            #bd763f 55%,
+            #a45b2c);
+
+    color: #17110c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    box-shadow:
+        0 8px 24px rgba(197, 139, 88, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Стрелка */
+.contact-form button[type="submit"] span {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+/* Наведение */
+.contact-form button[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(197, 139, 88, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.contact-form button[type="submit"]:hover span {
+    transform: translate(3px, -3px);
+}
+
+/* Нажатие */
+.contact-form button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* Текст согласия */
+.contact-form .form-note {
+    margin: 17px 0 0;
+
+    color: #777777;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Сообщение формы */
+#form-message {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .contact-panel {
+        padding: 26px 22px;
+        border-radius: 14px;
+    }
+
+    .contact-panel h3 {
+        font-size: 25px;
+    }
+
+    .contact-panel .contact-form input,
+    .contact-panel .contact-form select {
+        min-height: 52px;
+    }
+}
+
+/* Финальная корректировка панели записи */
+.contact-panel .contact-form {
+    border: none !important;
+    border-top: 1px solid rgba(197, 139, 88, 0.25) !important;
+    padding: 28px 0 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Убираем лишнюю высоту формы */
+.contact-panel {
+    height: auto !important;
+}
+
+/* Увеличиваем ширину полей */
+.contact-panel .contact-form input,
+.contact-panel .contact-form select {
+    width: 100% !important;
+}
+
+/* Компактнее отступы между элементами */
+.contact-panel .contact-form input,
+.contact-panel .contact-form select {
+    margin-bottom: 18px;
+}
+
+/* VANROM AUTO — финальная настройка формы */
+
+/* Внешняя панель */
+.contact-panel {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 34px !important;
+    border-radius: 16px;
+}
+
+/* Убираем внутреннюю рамку */
+.contact-panel .contact-form {
+    border: none !important;
+    border-top: 1px solid rgba(197, 139, 88, 0.35) !important;
+    border-radius: 0 !important;
+
+    padding: 26px 0 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+/* Поля */
+.contact-panel .contact-form input,
+.contact-panel .contact-form select {
+    width: 100% !important;
+    min-height: 54px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+/* Кнопка */
+.contact-panel .contact-form button[type="submit"] {
+    margin-top: 4px;
+    min-height: 60px;
+    border-radius: 10px;
+}
+
+/* Текст согласия */
+.contact-panel .contact-form .form-note {
+    margin-top: 14px;
+    line-height: 1.6;
+}
+
+/* Мобильная версия */
+@media (max-width: 600px) {
+    .contact-panel {
+        padding: 24px 20px !important;
+    }
+
+    .contact-panel .contact-form {
+        padding-top: 22px !important;
+    }
+}
+
+/* Финальный баланс страницы контактов */
+.contact-panel {
+    padding-bottom: 26px !important;
+}
+
+.contact-panel .contact-form {
+    padding-top: 22px !important;
+}
+
+.contact-panel .contact-form .form-note {
+    max-width: 290px;
+}
+
+/* Немного уменьшаем главный заголовок */
+.contacts-info h2 {
+    font-size: clamp(48px, 4.2vw, 68px);
+    line-height: 0.98;
+}
+
+/* VANROM AUTO — Caucasus-inspired details */
+
+/* VANROM AUTO — Caucasus mountain silhouette */
+
+/* Кавказские горы — общий фон страницы контактов */
+
+.contacts {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.contacts::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background:
+        radial-gradient(ellipse at 50% 45%,
+            rgba(157, 91, 43, 0.10),
+            transparent 65%);
+
+    z-index: -2;
+    pointer-events: none;
+}
+
+
+/* Геометрический медный акцент */
+.service-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 48px;
+    height: 48px;
+
+    border-top: 1px solid rgba(197, 139, 88, 0.25);
+    border-right: 1px solid rgba(197, 139, 88, 0.25);
+
+    clip-path: polygon(0 0,
+            100% 0,
+            100% 100%);
+
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+.service-card:hover::before {
+    width: 65px;
+    height: 65px;
+
+    border-color: rgba(197, 139, 88, 0.65);
+}
+
+/* Единый фон VANROM AUTO */
+/* VANROM AUTO — холодный тёмный фон с мягким переливом */
+
+body {
+    position: relative;
+    isolation: isolate;
+
+    background-color: #080a0d !important;
+
+    background-image:
+        linear-gradient(180deg,
+            rgba(5, 7, 10, 0.18) 0%,
+            rgba(5, 7, 10, 0.42) 55%,
+            rgba(5, 7, 10, 0.78) 100%),
+        url("images/caucasus-bg.png") !important;
+
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+/* Плавный свет поверх фона */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background: linear-gradient(115deg,
+            transparent 25%,
+            rgba(210, 130, 70, 0.02) 40%,
+            rgba(255, 190, 125, 0.12) 50%,
+            rgba(210, 130, 70, 0.03) 60%,
+            transparent 75%);
+
+    background-size: 250% 100%;
+    background-position: -150% 0;
+
+    animation: caucasusLight 18s ease-in-out infinite;
+    mix-blend-mode: screen;
+}
+
+@keyframes caucasusLight {
+    0% {
+        background-position: -150% 0;
+    }
+
+    100% {
+        background-position: 150% 0;
+    }
+}
+
+/* Контент выше светового слоя */
+body>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* Лёгкая прозрачность центральной области */
+.hero {
+    background-color: rgba(8, 8, 8, 0.35) !important;
+}
+
+/* Делаем главный экран прозрачным */
+.hero {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Убираем затемняющий слой главного экрана */
+.hero::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Убираем прямоугольную подложку за машиной */
+.hero-image {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Убираем отдельные рамки и уголки */
+.hero-image::after {
+    display: none !important;
+}
+
+/* Смягчаем края изображения машины */
+.hero-image img {
+    -webkit-mask-image: radial-gradient(ellipse at center,
+            black 45%,
+            rgba(0, 0, 0, 0.85) 65%,
+            transparent 100%) !important;
+
+    mask-image: radial-gradient(ellipse at center,
+            black 45%,
+            rgba(0, 0, 0, 0.85) 65%,
+            transparent 100%) !important;
+}
+
+/* Убираем возможную подложку самого первого экрана */
+.hero {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Плавное растворение краёв изображения автомобиля */
+.hero img {
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at center,
+            #000 50%,
+            rgba(0, 0, 0, 0.85) 65%,
+            transparent 100%);
+
+    mask-image: radial-gradient(ellipse 75% 70% at center,
+            #000 50%,
+            rgba(0, 0, 0, 0.85) 65%,
+            transparent 100%);
+}
+
+/* Прозрачная область главного экрана */
+.hero {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Сливаем тёмный фон изображения автомобиля с фоном сайта */
+.hero-image img {
+    mix-blend-mode: screen !important;
+
+    -webkit-mask-image: radial-gradient(ellipse 85% 80% at center,
+            #000 35%,
+            rgba(0, 0, 0, 0.8) 60%,
+            transparent 100%) !important;
+
+    mask-image: radial-gradient(ellipse 85% 80% at center,
+            #000 35%,
+            rgba(0, 0, 0, 0.8) 60%,
+            transparent 100%) !important;
+}
+
+/* Возвращаем машину в правую часть главного экрана */
+.hero-image {
+    position: absolute !important;
+    top: 22% !important;
+    right: -4% !important;
+    width: 70% !important;
+    max-width: 1100px !important;
+    height: auto !important;
+    overflow: visible !important;
+    z-index: 1 !important;
+}
+
+.hero-image img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    mix-blend-mode: normal !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+}
+
+.hero {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Убираем заметный прямоугольный фон изображения */
+.hero-image {
+    overflow: visible !important;
+    background: transparent !important;
+}
+
+.hero-image img {
+    mix-blend-mode: screen !important;
+
+    /* Плавно растворяем нижний край изображения */
+    -webkit-mask-image: linear-gradient(to bottom,
+            #000 0%,
+            #000 72%,
+            rgba(0, 0, 0, 0.75) 84%,
+            transparent 100%) !important;
+
+    mask-image: linear-gradient(to bottom,
+            #000 0%,
+            #000 72%,
+            rgba(0, 0, 0, 0.75) 84%,
+            transparent 100%) !important;
+}
+
+/* Исправляем обрезание изображения */
+.hero {
+    overflow: visible !important;
+}
+
+.hero-image {
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.hero-image img {
+    height: auto !important;
+    object-fit: contain !important;
+
+    /* Убираем маску, которая обрезала нижнюю часть */
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+
+    /* Сохраняем смешивание с тёмным фоном */
+    mix-blend-mode: screen !important;
+}
+
+.hero-image {
+    background: transparent !important;
+}
+
+.hero-image img {
+    mix-blend-mode: screen !important;
+
+    -webkit-mask-image: radial-gradient(ellipse 78% 76% at 58% 48%,
+            #000 52%,
+            rgba(0, 0, 0, 0.85) 68%,
+            transparent 100%) !important;
+
+    mask-image: radial-gradient(ellipse 78% 76% at 58% 48%,
+            #000 52%,
+            rgba(0, 0, 0, 0.85) 68%,
+            transparent 100%) !important;
+}
+
+/* Изображение автомобиля не выделяется мышью */
+.hero-image,
+.hero-image img {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -webkit-user-drag: none !important;
+}
+
+/* VANROM AUTO — финальная полировка карточек услуг */
+
+.services-grid .service-card {
+    border: 1px solid rgba(197, 139, 88, 0.16);
+    border-radius: 14px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(30, 29, 27, 0.78),
+            rgba(15, 15, 15, 0.82));
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+/* Заголовки услуг */
+.services-grid .service-card h2 {
+    color: #e8e3dd;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+/* Описание */
+.services-grid .service-card p {
+    color: #96918b;
+    line-height: 1.7;
+    transition: color 0.3s ease;
+}
+
+/* Номер услуги */
+.services-grid .service-number {
+    color: #8d7866;
+    letter-spacing: 1.5px;
+    transition: color 0.3s ease;
+}
+
+/* Подсветка текста при наведении */
+.services-grid .service-card:hover h2 {
+    color: #ffad68;
+}
+
+.services-grid .service-card:hover p {
+    color: #c4b8ac;
+}
+
+.services-grid .service-card:hover .service-number {
+    color: #c58b58;
+}
+
+/* Более мягкая тень при наведении */
+.services-grid .service-card:hover {
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.32),
+        0 0 24px rgba(197, 139, 88, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+/* Прозрачность центральной области страницы услуг */
+.services {
+    background: rgba(8, 8, 8, 0.45) !important;
+    background-color: rgba(8, 8, 8, 0.45) !important;
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+
+/* VANROM AUTO — оформление страницы «О компании» */
+
+/* Прозрачная центральная область */
+.benefits {
+    background: rgba(8, 8, 8, 0.45) !important;
+    background-color: rgba(8, 8, 8, 0.45) !important;
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+/* Заголовок и фирменный знак */
+.benefits-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin: 35px 0 60px;
+}
+
+.benefits-heading h2 {
+    margin-top: 25px;
+}
+
+/* Фирменный знак V / A */
+.about-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 150px;
+    height: 150px;
+
+    border: 1px solid rgba(197, 139, 88, 0.25);
+    border-radius: 50%;
+
+    color: rgba(197, 139, 88, 0.65);
+    font-size: 24px;
+    letter-spacing: 4px;
+
+    background:
+        radial-gradient(circle,
+            rgba(197, 139, 88, 0.08),
+            transparent 70%);
+
+    box-shadow:
+        0 0 35px rgba(197, 139, 88, 0.04),
+        inset 0 0 25px rgba(197, 139, 88, 0.03);
+}
+
+/* Карточки преимуществ */
+.benefits-container .benefit-card {
+    position: relative;
+    padding: 35px 30px;
+
+    border: 1px solid rgba(197, 139, 88, 0.16);
+    border-radius: 12px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(30, 29, 27, 0.78),
+            rgba(15, 15, 15, 0.82));
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Номер карточки */
+.benefits-container .benefit-number {
+    color: #c58b58;
+    letter-spacing: 2px;
+}
+
+/* Заголовки и описание */
+.benefits-container .benefit-card h3 {
+    color: #e8e3dd;
+    transition: color 0.3s ease;
+}
+
+.benefits-container .benefit-card p {
+    color: #96918b;
+    line-height: 1.7;
+    transition: color 0.3s ease;
+}
+
+/* Эффект при наведении */
+.benefits-container .benefit-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(197, 139, 88, 0.55);
+
+    background:
+        linear-gradient(145deg,
+            rgba(38, 31, 25, 0.84),
+            rgba(16, 15, 14, 0.88));
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.28),
+        0 0 25px rgba(197, 139, 88, 0.06);
+}
+
+.benefits-container .benefit-card:hover h3 {
+    color: #ffad68;
+}
+
+.benefits-container .benefit-card:hover p {
+    color: #c4b8ac;
+}
+
+/* Адаптация фирменного знака */
+@media (max-width: 700px) {
+    .benefits-heading {
+        gap: 20px;
+    }
+
+    .about-mark {
+        width: 90px;
+        height: 90px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-mark {
+        display: none;
+    }
+}
+
+/* VANROM AUTO — оформление страницы контактов */
+
+/* Центральная область */
+.contacts {
+    background: rgba(8, 8, 8, 0.45) !important;
+    background-color: rgba(8, 8, 8, 0.45) !important;
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+/* Левая часть */
+.contacts-info h2 {
+    color: #e8e3dd;
+    line-height: 1.2;
+}
+
+.contacts-info>p {
+    color: #a6a09a;
+    line-height: 1.8;
+}
+
+.contact-detail {
+    color: #c5b8aa;
+}
+
+.contact-line {
+    background: #c58b58;
+    box-shadow: 0 0 12px rgba(197, 139, 88, 0.35);
+}
+
+/* Панель записи */
+.contact-panel {
+    background: linear-gradient(145deg,
+            rgba(30, 29, 27, 0.88),
+            rgba(12, 12, 12, 0.92));
+
+    border: 1px solid rgba(197, 139, 88, 0.2);
+    border-radius: 14px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.contact-panel h3 {
+    color: #e8e3dd;
+}
+
+.contact-panel-description {
+    color: #99928b;
+}
+
+/* Подписи к полям */
+.contact-form label {
+    color: #c5b8aa;
+}
+
+/* Поля ввода и список услуг */
+.contact-form input,
+.contact-form select {
+    color: #e8e3dd;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(197, 139, 88, 0.18);
+    border-radius: 7px;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Подсказки внутри полей */
+.contact-form input::placeholder {
+    color: #716b65;
+}
+
+/* Выбранное значение */
+.contact-form select option {
+    color: #e8e3dd;
+    background: #171615;
+}
+
+/* Поле при фокусе */
+.contact-form input:focus,
+.contact-form select:focus {
+    outline: none;
+
+    border-color: rgba(197, 139, 88, 0.7);
+    background: rgba(197, 139, 88, 0.045);
+
+    box-shadow: 0 0 0 3px rgba(197, 139, 88, 0.08);
+}
+
+/* Кнопка отправки */
+.contact-form button {
+    color: #17110c;
+
+    background: linear-gradient(135deg,
+            #e2a36d,
+            #c58b58);
+
+    border: 1px solid rgba(255, 190, 130, 0.35);
+    border-radius: 7px;
+
+    font-weight: 600;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+.contact-form button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+
+    box-shadow:
+        0 8px 25px rgba(197, 139, 88, 0.2),
+        0 0 15px rgba(197, 139, 88, 0.08);
+}
+
+/* Примечание под кнопкой */
+.form-note {
+    color: #77716b;
+    line-height: 1.6;
+}
+
+/* Сообщение формы */
+#form-message {
+    color: #c58b58;
+}
+
+/* VANROM AUTO — чистая мобильная версия */
+@media (max-width: 600px) {
+
+    /* Шапка */
+    .header {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        padding: 22px 20px;
+    }
+
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .navigation a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 42px;
+        padding: 10px 8px;
+        font-size: 11px;
+        text-align: center;
+        white-space: normal;
+    }
+
+    /* Главный экран */
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+        width: 100%;
+        min-height: 0;
+        height: auto;
+        padding: 40px 22px 50px;
+        text-align: left;
+    }
+
+    .hero-content {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+        transform: none;
+    }
+
+    /* Название */
+    .hero-content h1 {
+        margin: 24px 0 28px;
+        font-size: clamp(48px, 13vw, 64px);
+        line-height: 0.98;
+        letter-spacing: -2px;
+    }
+
+    .hero-content h1 span {
+        display: block;
+    }
+
+    /* Подзаголовок */
+    .hero-content h2 {
+        margin-bottom: 18px;
+        font-size: 25px;
+        line-height: 1.3;
+    }
+
+    /* Описание */
+    .hero-content p {
+        max-width: 100%;
+        margin-bottom: 25px;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    /* Кнопки */
+    .hero-content .button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 54px;
+        margin: 12px 0 0;
+        padding: 14px 16px;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    /* Автомобиль отдельным блоком */
+    .hero-image {
+        position: relative;
+        top: auto;
+        right: auto;
+        z-index: 1;
+        width: 100%;
+        height: auto;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .hero-image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-radius: 6px;
+    }
+
+    /* Подвал */
+    .footer {
+        margin-top: 0;
+        padding: 30px 20px;
+        text-align: center;
+    }
+}
+
+/* Исправление заголовка на мобильной */
+@media (max-width: 600px) {
+
+    .hero-content {
+        padding-top: 25px !important;
+    }
+
+    .hero-content .hero-label {
+        display: block !important;
+        position: relative;
+        margin-bottom: 20px;
+        line-height: 1.5;
+    }
+
+    .hero-content h1 {
+        margin-top: 0 !important;
+        padding-top: 5px;
+        line-height: 1.05;
+    }
+}
+
+/* Финальная настройка главной для телефона */
+@media (max-width: 600px) {
+
+    .hero {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 35px 22px 45px !important;
+        gap: 25px !important;
+    }
+
+    .hero-content {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        transform: none !important;
+        z-index: 5 !important;
+    }
+
+    /* Возвращаем маленькую надпись над заголовком */
+    .hero-content .hero-label {
+        display: flex !important;
+        position: relative !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        color: #d28a56 !important;
+        font-size: 9px !important;
+        letter-spacing: 0.16em !important;
+        margin: 0 0 20px !important;
+    }
+
+    .hero-content h1 {
+        margin: 0 0 25px !important;
+        padding: 0 !important;
+        font-size: clamp(48px, 13vw, 62px) !important;
+        line-height: 1 !important;
+    }
+
+    /* Главное исправление: машина больше не абсолютная */
+    .hero-image {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+
+        margin: 15px 0 0 !important;
+        padding: 0 !important;
+
+        opacity: 1 !important;
+        z-index: 1 !important;
+        overflow: visible !important;
+    }
+
+    .hero-image img {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        object-fit: contain !important;
+        object-position: center !important;
+
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+    }
+}
+
+/* Возвращаем название и метку на мобильной */
+@media (max-width: 600px) {
+
+    .hero-content .hero-label {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        z-index: 10 !important;
+        color: #d28a56 !important;
+        margin-bottom: 20px !important;
+    }
+
+    .hero-content h1 {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        z-index: 10 !important;
+
+        color: #f2eee9 !important;
+        font-size: clamp(48px, 13vw, 62px) !important;
+        line-height: 1 !important;
+        margin: 0 0 25px !important;
+    }
+
+    .hero-content h1 span {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        color: #c58b58 !important;
+    }
+}
+
+/* Исправление верхних заголовков внутренних страниц на телефоне */
+@media (max-width: 520px) {
+
+    /* Убираем возможное наложение шапки на контент */
+    .header {
+        position: relative !important;
+        top: auto !important;
+    }
+
+    /* Страница услуг */
+    .services {
+        padding-top: 65px !important;
+    }
+
+    .services>h2 {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    /* Страница «О компании» */
+    .benefits {
+        padding-top: 65px !important;
+    }
+
+    .benefits-heading {
+        margin-top: 0 !important;
+    }
+
+    .benefits-heading h2 {
+        margin-top: 15px !important;
+    }
+
+    /* Страница контактов */
+    .contacts {
+        padding-top: 65px !important;
+    }
+
+    .contacts-info {
+        padding-top: 0 !important;
+    }
+
+    .contacts-info h2 {
+        margin-top: 20px !important;
+    }
+}
+
+/* Блок контактов на странице О компании */
+.about-cta {
+    max-width: 792px;
+    margin: 80px auto 100px;
+    padding: 55px 40px;
+    text-align: center;
+    border: 1px solid rgba(201, 125, 65, 0.25);
+    background: linear-gradient(145deg,
+            rgba(25, 23, 21, 0.95),
+            rgba(10, 10, 10, 0.95));
+}
+
+.about-cta p {
+    color: #c9824a;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.about-cta h2 {
+    color: #f2eee9;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+.about-cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 25px;
+    border: 1px solid #a96c3d;
+    color: #e8a16b;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    transition: 0.3s ease;
+}
+
+.about-cta-button:hover {
+    background: #a96c3d;
+    color: #111;
+}
+
+.about-cta-button span {
+    font-size: 18px;
+}
+
+/* Главная — секция услуг */
+.home-services {
+    padding: 100px 7%;
+    background: #080808;
+    text-align: center;
+}
+
+.home-services-heading {
+    max-width: 760px;
+    margin: 0 auto 45px;
+}
+
+.home-services-heading>p {
+    color: #c9824a;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.home-services-heading h2 {
+    color: #f2eee9;
+    font-size: clamp(32px, 4vw, 52px);
+    margin-bottom: 18px;
+}
+
+.home-services-heading>span {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.home-services-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    text-align: left;
+}
+
+.home-service-card {
+    min-height: 250px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(145deg, #151515, #0b0b0b);
+    border: 1px solid rgba(201, 130, 74, 0.2);
+    transition: 0.3s ease;
+}
+
+.home-service-card:hover {
+    border-color: #a96c3d;
+    background: linear-gradient(145deg, #1c1713, #0b0b0b);
+    transform: translateY(-5px);
+}
+
+.home-service-card>span {
+    color: #c9824a;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.home-service-card h3 {
+    color: #f2eee9;
+    font-size: 21px;
+    margin: 45px 0 14px;
+}
+
+.home-service-card p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.home-service-card b {
+    color: #c9824a;
+    font-size: 22px;
+    font-weight: normal;
+    align-self: flex-end;
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.home-services-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 35px;
+    padding: 16px 25px;
+    border: 1px solid #a96c3d;
+    color: #e8a16b;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    transition: 0.3s ease;
+}
+
+.home-services-button:hover {
+    background: #a96c3d;
+    color: #111;
+}
+
+.home-services-button span {
+    font-size: 18px;
+}
+
+@media (max-width: 900px) {
+    .home-services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .home-services {
+        padding: 70px 20px;
+    }
+
+    .home-services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-service-card {
+        min-height: 220px;
+    }
+}
+
+/* Спортивная типографика VANROM AUTO */
+.services>h2,
+.benefits-heading h2,
+.contacts-info h2,
+.home-services-heading h2,
+.home-service-card h3,
+.about-cta h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+}
+
+/* Типографика меню и кнопок VANROM AUTO */
+.nav a,
+.hero-button,
+.home-services-button,
+.about-cta-button {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}

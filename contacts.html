@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — VANROM AUTO</title>
+    <link rel="icon" href="images/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            <svg class="logo-mark" viewBox="0 0 60 48" aria-hidden="true">
+                <defs>
+                    <linearGradient id="logoMetal" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="55%" stop-color="#bfc2c5" />
+                        <stop offset="100%" stop-color="#777b80" />
+                    </linearGradient>
+                    <linearGradient id="logoCopper" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ff9a42" />
+                        <stop offset="100%" stop-color="#d94b00" />
+                    </linearGradient>
+                </defs>
+                <path d="M8 9 L27 39 L48 9" fill="none" stroke="url(#logoMetal)" stroke-width="5"
+                    stroke-linecap="square" stroke-linejoin="miter" />
+                <path d="M20 9 L27 20 L35 9" fill="none" stroke="url(#logoCopper)" stroke-width="5"
+                    stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+            <span class="logo-text">
+                <strong>VANROM</strong>
+                <span>AUTO</span>
+            </span>
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html">Главная</a>
+            <a href="services.html">Услуги</a>
+            <a href="about.html">О компании</a>
+            <a href="contacts.html" class="active">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contacts">
+            <div class="contacts-info">
+                <span class="hero-label">VANROM AUTO / CONTACT</span>
+
+                <h2>Ваш автомобиль<br>заслуживает лучшего.</h2>
+
+                <p>
+                    Запишитесь на обслуживание.
+                    Мы свяжемся с вами и подберём удобное время.
+                </p>
+
+                <div class="contact-detail">
+                    <span class="contact-line"></span>
+                    <span>Индивидуальный подход к каждому автомобилю</span>
+                </div>
+            </div>
+
+            <div class="contact-panel">
+                <h3>Запись на обслуживание</h3>
+
+                <p class="contact-panel-description">
+                    Оставьте контактные данные
+                </p>
+
+
+                <form class="contact-form" id="contact-form">
+
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" name="name" placeholder="Как к вам обращаться" autocomplete="name"
+                        required>
+
+                    <label for="phone">Ваш телефон</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel"
+                        required>
+
+                    <label for="service">Выберите услугу</label>
+
+                    <select id="service" name="service" required>
+                        <option value="" selected disabled>Выберите услугу</option>
+                        <option value="diagnostics">Компьютерная диагностика</option>
+                        <option value="engine">Ремонт двигателя</option>
+                        <option value="maintenance">Техническое обслуживание</option>
+                        <option value="suspension">Ремонт ходовой части</option>
+                        <option value="oil">Замена масла и фильтров</option>
+                        <option value="tires">Шиномонтаж</option>
+                        <option value="other">Другие услуги</option>
+                    </select>
+
+                    <button type="submit">
+                        Оставить заявку <span>↗</span>
+                    </button>
+
+                    <p class="form-note">
+                        Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+                    </p>
+
+                    <p id="form-message"></p>
+
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">VANROM AUTO</div>
+        <p>Профессиональный уход за вашим автомобилем</p>
+        <span>© 2026 VANROM AUTO. Все права защищены.</span>
+    </footer>
+
+    <div class="custom-cursor"></div>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги — VANROM AUTO</title>
+    <link rel="icon" href="images/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            <svg class="logo-mark" viewBox="0 0 60 48" aria-hidden="true">
+                <defs>
+                    <linearGradient id="logoMetal" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="55%" stop-color="#bfc2c5" />
+                        <stop offset="100%" stop-color="#777b80" />
+                    </linearGradient>
+                    <linearGradient id="logoCopper" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ff9a42" />
+                        <stop offset="100%" stop-color="#d94b00" />
+                    </linearGradient>
+                </defs>
+                <path d="M8 9 L27 39 L48 9" fill="none" stroke="url(#logoMetal)" stroke-width="5"
+                    stroke-linecap="square" stroke-linejoin="miter" />
+                <path d="M20 9 L27 20 L35 9" fill="none" stroke="url(#logoCopper)" stroke-width="5"
+                    stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+            <span class="logo-text">
+                <strong>VANROM</strong>
+                <span>AUTO</span>
+            </span>
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html">Главная</a>
+            <a href="services.html" class="active">Услуги</a>
+            <a href="about.html">О компании</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="services">
+            <span class="hero-label">VANROM AUTO / SERVICES</span>
+            <h2>Наши услуги</h2>
+            <p class="services-description">
+                Комплексный уход, точная диагностика и профессиональное
+                обслуживание вашего автомобиля.
+            </p>
+
+
+            <div class="services-grid">
+
+                <a class="service-card" href="contacts.html?service=diagnostics">
+                    <span class="service-number">01 / SERVICE</span>
+                    <span class="service-icon">
+                        <svg viewBox="0 0 48 48">
+                            <rect x="7" y="6" width="34" height="25" rx="4" />
+                            <path d="M17 39h14M24 31v8" />
+                            <path d="M14 13h20M14 19h8" />
+                            <circle cx="32" cy="23" r="4" />
+                        </svg>
+                    </span>
+                    <h2>ДИАГНОСТИКА</h2>
+                    <p>Компьютерная диагностика автомобиля</p>
+                    <span class="service-arrow">↗</span>
+                </a>
+
+                <a class="service-card" href="contacts.html?service=engine">
+                    <span class="service-number">02 / SERVICE</span>
+                    <span class="service-icon">
+                        <svg viewBox="0 0 48 48">
+                            <path d="M10 18h7l4-6h10l4 6h5v18H10z" />
+                            <path d="M17 18v-5M31 18v-5" />
+                            <path d="M16 25h16v7H16z" />
+                            <path d="M7 24h3M38 24h3M18 36v4M30 36v4" />
+                        </svg>
+                    </span>
+                    <h2>РЕМОНТ ДВИГАТЕЛЯ</h2>
+                    <p>Профессиональный ремонт и обслуживание двигателя</p>
+                    <span class="service-arrow">↗</span>
+                </a>
+
+                <a class="service-card" href="contacts.html?service=maintenance">
+                    <span class="service-number">03 / SERVICE</span>
+                    <span class="service-icon">
+                        <svg viewBox="0 0 48 48">
+                            <path d="M15 7h18v34H15z" />
+                            <path d="M19 12h10M19 18h10M19 24h10" />
+                            <path d="M24 34c0-4 5-7 5-11 4 5 5 8 5 11a7 7 0 0 1-14 0z" />
+                        </svg>
+                    </span>
+                    <h2>ТЕХОБСЛУЖИВАНИЕ</h2>
+                    <p>Плановое обслуживание автомобиля</p>
+                    <span class="service-arrow">↗</span>
+                </a>
+
+                <a class="service-card" href="contacts.html?service=suspension">
+                    <span class="service-number">04 / SERVICE</span>
+                    <span class="service-icon">
+                        <svg viewBox="0 0 48 48">
+                            <circle cx="24" cy="24" r="17" />
+                            <circle cx="24" cy="24" r="6" />
+                            <path d="M24 7v11M24 30v11M7 24h11M30 24h11" />
+                            <path d="m12 12 8 8M28 28l8 8M36 12l-8 8M20 28l-8 8" />
+                        </svg>
+                    </span>
+                    <h2>ХОДОВАЯ ЧАСТЬ</h2>
+                    <p>Диагностика и ремонт подвески</p>
+                    <span class="service-arrow">↗</span>
+                </a>
+
+                <a class="service-card" href="contacts.html?service=oil">
+                    <span class="service-number">05 / SERVICE</span>
+                    <span class="service-icon">
+                        <svg viewBox="0 0 48 48">
+                            <path d="M15 8h18v32H15z" />
+                            <path d="M19 13h10M19 18h10" />
+                            <path d="M24 25c-3 5-6 8-6 11a6 6 0 0 0 12 0c0-3-3-6-6-11z" />
+                        </svg>
+                    </span>
+                    <h2>ЗАМЕНА МАСЛА</h2>
+                    <p>Замена масла и фильтров</p>
+                    <span class="service-arrow">↗</span>
+                </a>
+
+                <a class="service-card" href="contacts.html?service=tires">
+                    <span class="service-number">06 / SERVICE</span>
+                    <span class="service-icon">
+                        <svg viewBox="0 0 48 48">
+                            <circle cx="24" cy="24" r="18" />
+                            <circle cx="24" cy="24" r="11" />
+                            <circle cx="24" cy="24" r="3" />
+                            <path d="M24 13v8M24 27v8M13 24h8M27 24h8" />
+                            <circle cx="24" cy="7" r="1" />
+                        </svg>
+                    </span>
+                    <h2>ШИНОМОНТАЖ</h2>
+                    <p>Сезонная замена и обслуживание колёс</p>
+                    <span class="service-arrow">↗</span>
+                </a>
+
+                <a class="service-card" href="contacts.html?service=other">
+                    <span class="service-number">07 / SERVICE</span>
+                    <span class="service-icon">
+                        <svg viewBox="0 0 48 48">
+                            <circle cx="24" cy="24" r="17" />
+                            <path d="M24 15v18M15 24h18" />
+                            <path d="M8 8l4 4M36 36l4 4" />
+                        </svg>
+                    </span>
+                    <h2>ДРУГИЕ УСЛУГИ</h2>
+                    <p>Оставьте заявку на нужную вам услугу</p>
+                    <span class="service-arrow">↗</span>
+                </a>
+
+            </div>
+
+
+            <a href="contacts.html" class="button">
+                Записаться на обслуживание
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">VANROM AUTO</div>
+        <p>Профессиональный уход за вашим автомобилем</p>
+        <span>© 2026 VANROM AUTO. Все права защищены.</span>
+    </footer>
+
+    <div class="custom-cursor"></div>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
